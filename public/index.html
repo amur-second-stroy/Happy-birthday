@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>С Днём Рождения, Ксюша! 🎂</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .counter-box {
+      background: rgba(255, 141, 161, 0.1); border: 1px solid rgba(255, 141, 161, 0.3);
+      border-radius: 15px; padding: 15px; margin-bottom: 25px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .counter-item { font-size: 1em; color: #ffb6c1; }
+    .counter-item b { color: #fff; font-size: 1.2em; }
+    
+    .btn-surprise {
+      background: linear-gradient(135deg, #ff6b6b, #d6336c);
+      color: white; border: none; border-radius: 50px;
+      padding: 15px 30px; font-size: 1.1em; font-weight: bold;
+      cursor: pointer; margin-top: 15px; margin-bottom: 15px;
+      box-shadow: 0 8px 20px rgba(214, 51, 108, 0.4);
+      animation: pulse 2s infinite; width: 100%; font-family: inherit;
+    }
+    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
+
+    .modal {
+      display: none; position: fixed; inset: 0; z-index: 100;
+      background: rgba(0,0,0,0.85); align-items: center; justify-content: center;
+      padding: 20px; opacity: 0; transition: opacity 0.3s;
+    }
+    .modal.show { display: flex; opacity: 1; }
+    .modal-content {
+      background: #1a1a1a; border: 2px solid #ff8da1; border-radius: 25px;
+      padding: 30px; text-align: center; max-width: 400px; width: 100%;
+      transform: scale(0.8); transition: transform 0.3s; box-shadow: 0 0 40px rgba(255, 141, 161, 0.3);
+    }
+    .modal.show .modal-content { transform: scale(1); }
+    .modal-content h3 { color: #ff8da1; margin-bottom: 15px; font-size: 1.5em; }
+    .modal-content p { color: #fff; margin-bottom: 20px; line-height: 1.6; text-align: left; }
+    .modal-content button {
+      background: #ff8da1; color: #111; border: none; border-radius: 30px;
+      padding: 10px 25px; font-weight: bold; font-size: 1em; cursor: pointer; width: 100%;
+    }
+
+    .more-photos {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+      margin-top: 15px; margin-bottom: 20px;
+    }
+    .more-photos img {
+      width: 100%; height: 180px; object-fit: cover; border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1);
+      transition: transform 0.3s; opacity: 0.85;
+    }
+    .more-photos img:hover { transform: scale(1.05); opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" id="hearts"></div>
+  
+  <div class="container">
+    <div class="cake">🎂</div>
+    <h1 class="title">С Днём Рождения,<br><span class="name">Ксюша</span>!</h1>
+    <div class="age">18 ✨</div>
+
+    <div class="counter-box">
+      <div class="counter-item">Мы вместе с 21.11.2026: <br><b id="days-together">считаем...</b></div>
+      <div class="counter-item">Наша первая встреча 09.03.2026: <br><b id="days-first-meet">считаем...</b></div>
+    </div>
+
+    <div class="photo-strip">
+      <img src="media/photos/50JnofAe-TE.jpg" alt="Фото">
+      <img src="media/photos/Dtbu0BbSpaM.jpg" alt="Фото">
+    </div>
+
+    <div class="message">
+      <p>Моя любимая зайка!</p>
+      <p>Сегодня тебе 18 — и это не просто цифра. Это начало чего-то
+      по-настоящему большого: взрослой жизни, новых дорог, кредитов, смелых мечтаний.
+      И я счастлив, что могу пройти этот путь рядом с тобой.</p>
+      
+      <div class="photo-strip" style="margin: 15px 0;">
+        <img src="media/photos/OXG8qmvPDCw.jpg" alt="Фото">
+        <img src="media/photos/ZcuIKDjbOdA.jpg" alt="Фото">
+      </div>
+
+      <p>Ты — моё самое тёплое место на земле. Твой смех — мой любимый звук,
+      твоя улыбка — мой личный рассвет. В тебе столько света, нежности
+      и силы одновременно, что я до сих пор удивляюсь, как мне так повезло.</p>
+      <p>Котёнок, пусть этот год принесёт тебе всё, о чём ты мечтаешь:
+      путешествия, исполнение желаний, людей, которые ценят тебя так,
+      как ты того заслуживаешь. И пусть рядом всегда будет кто-то,
+      кто будет беречь твою улыбку — я очень постараюсь быть этим кем-то.</p>
+      
+      <p class="highlight-text">Пусть ты и конченная в тотал, но зато моя, и я этим дорожу и ценю это.</p>
+      <p class="highlight-text">Если подпишешь контракт, я тебя в подвале с бомжами запру! ❤️😘</p>
+      
+      <p>С днём рождения, моя девочка. Я тебя очень люблю. 💖</p>
+    </div>
+
+    <button class="btn-surprise" onclick="openModal()">🎁 Нажми сюда для сюрприза</button>
+
+    <!-- Новые фото -->
+    <div class="more-photos" id="more-photos">
+      <img src="media/photos/Picsart_26-12-08_16-23-47-457.jpg" alt="Наше фото" onclick="window.open(this.src, '_blank')">
+      <img src="media/photos/Picsart_26-12-08_16-24-16-401.jpg" alt="Наше фото" onclick="window.open(this.src, '_blank')">
+    </div>
+
+    <div class="buttons">
+      <a href="questions.html" class="btn btn-quiz">💬 Вопросы для тебя</a>
+    </div>
+    <div class="signature">— от твоего мужчины</div>
+  </div>
+
+  <div class="modal" id="surpriseModal">
+    <div class="modal-content">
+      <h3>Твой подарок 🎁</h3>
+      <p>Зайка, я помню, что ты хочешь сделать себе губки. Не переживай ни о чём — как только я заработаю, мы обязательно это сделаем. Ты заслуживаешь всё самое лучшее, и я сделаю всё, чтобы ты чувствовала себя самой красивой и любимой. Люблю тебя бесконечно! ❤️</p>
+      <button onclick="closeModal()">Обнимаю крепко 🤗</button>
+    </div>
+  </div>
+
+  <script>
+    const hearts = document.getElementById('hearts');
+    const symbols = ['💖','💕','🌸','✨','💗','🎀'];
+    for (let i = 0; i < 20; i++) {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+      h.style.left = Math.random()*100 + '%';
+      h.style.animationDuration = (6 + Math.random()*6) + 's';
+      h.style.animationDelay = Math.random()*6 + 's';
+      h.style.fontSize = (16 + Math.random()*20) + 'px';
+      hearts.appendChild(h);
+    }
+
+    function countDays(targetDate, elementId) {
+      const today = new Date();
+      const target = new Date(targetDate);
+      const diffTime = target - today;
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      const el = document.getElementById(elementId);
+      if (diffDays > 0) el.textContent = `через ${diffDays} дн.`;
+      else if (diffDays === 0) el.textContent = `это сегодня! 🎉`;
+      else el.textContent = `${Math.abs(diffDays)} дн. назад`;
+    }
+    countDays("2026-11-21", "days-together");
+    countDays("2026-03-09", "days-first-meet");
+
+    const modal = document.getElementById('surpriseModal');
+    function openModal() { modal.classList.add('show'); }
+    function closeModal() { modal.classList.remove('show'); }
+    modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Georgia', serif;
+  min-height: 100vh;
+  display: flex; justify-content: center; align-items: flex-start; padding: 20px 10px;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a1b24 50%, #1a1a1a 100%);
+  color: #f1f1f1;
+  overflow-x: hidden;
+}
+
+.container {
+  background: rgba(20, 20, 20, 0.85);
+  border-radius: 25px;
+  padding: 30px 20px;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  border: 1px solid rgba(255, 141, 161, 0.2);
+}
+
+.cake { font-size: 3em; margin-bottom: 10px; }
+.title { font-size: 1.8em; color: #ff8da1; margin-bottom: 10px; line-height: 1.3; }
+.name { color: #ffb6c1; font-size: 1.4em; text-shadow: 0 0 15px rgba(255, 141, 161, 0.6); }
+.age {
+  display: inline-block; background: linear-gradient(135deg, #f06595, #d6336c);
+  color: white; font-weight: bold; font-size: 1.1em;
+  padding: 5px 20px; border-radius: 30px; margin-bottom: 25px;
+}
+
+/* Лента с фото */
+.photo-strip {
+  display: flex;
+  overflow-x: auto;
+  gap: 15px;
+  padding: 10px 0 20px 0;
+  scroll-snap-type: x mandatory;
+  margin-bottom: 20px;
+  scrollbar-width: none; /* Firefox */
+}
+.photo-strip::-webkit-scrollbar { display: none; } /* Chrome/Safari */
+
+.photo-strip img {
+  height: 200px;
+  min-width: 140px;
+  object-fit: cover;
+  border-radius: 20px;
+  opacity: 0.6; /* Полупрозрачность */
+  transition: opacity 0.3s, transform 0.3s;
+  scroll-snap-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.photo-strip img:hover, .photo-strip img:active {
+  opacity: 1; /* При касании становятся яркими */
+  transform: scale(1.02);
+}
+
+.message {
+  font-size: 1.05em; line-height: 1.7; color: #e0e0e0;
+  margin-bottom: 25px; text-align: left;
+}
+.message p { margin-bottom: 15px; }
+.message p:first-child { text-align: center; font-size: 1.15em; color: #ff8da1; font-weight: bold; }
+
+.highlight-text { color: #ffb6c1 !important; font-style: italic; }
+.signature { margin-top: 20px; font-style: italic; color: #a0a0a0; font-size: 1.05em; }
+
+/* Кнопки */
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 15px; }
+.btn {
+  display: inline-block; padding: 12px 24px; border-radius: 50px;
+  text-decoration: none; color: white; font-size: 1em; font-weight: bold;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3); transition: transform 0.2s;
+}
+.btn:hover { transform: scale(1.05); }
+.btn-photo { background: linear-gradient(135deg, #f093fb, #f5576c); }
+.btn-quiz { background: linear-gradient(135deg, #4facfe, #00b4d8); }
+
+/* Сердечки */
+.hearts-bg { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.heart { position: absolute; bottom: -50px; animation: floatUp linear infinite; opacity: 0; }
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Страницы (видео и вопросы) */
+.page-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
+.back-btn { background: rgba(255,255,255,0.1); color: white; padding: 8px 16px; border-radius: 30px; text-decoration: none; font-size: 0.95em; border: 1px solid rgba(255,255,255,0.2); }
+h2 { color: #ff8da1; margin-bottom: 10px; font-size: 1.8em; }
+
+.gallery { display: flex; flex-direction: column; gap: 15px; margin-top: 15px; }
+.gallery video { width: 100%; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+
+.faq { text-align: left; }
+.faq-item { margin-bottom: 10px; }
+.faq-q {
+  width: 100%; padding: 15px 18px; background: rgba(255, 255, 255, 0.1);
+  color: #ffb6c1; border: 1px solid rgba(255, 141, 161, 0.3); border-radius: 12px; 
+  font-size: 1em; font-weight: bold; font-family: inherit;
+  text-align: left; cursor: pointer; transition: 0.2s;
+}
+.faq-q.active { border-radius: 12px 12px 0 0; background: rgba(255, 141, 161, 0.2); }
+.faq-a {
+  max-height: 0; opacity: 0; overflow: hidden; background: rgba(0, 0, 0, 0.3);
+  border-radius: 0 0 12px 12px; transition: 0.4s ease; padding: 0 18px;
+  border-left: 1px solid rgba(255, 141, 161, 0.3);
+  border-right: 1px solid rgba(255, 141, 161, 0.3);
+  border-bottom: 1px solid rgba(255, 141, 161, 0.3);
+}
+.faq-a p { padding: 12px 0; color: #d0d0d0; line-height: 1.6; margin: 0; }

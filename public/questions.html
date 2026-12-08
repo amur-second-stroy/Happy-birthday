@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вопросы для тебя 💬</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="page-header">
+      <a href="index.html" class="back-btn">← Назад</a>
+      <h2>Вопросы для тебя 💬</h2>
+    </div>
+    <p style="color:#a0a0a0; margin-bottom:20px;">Нажми на вопрос — и узнаешь ответ 😉</p>
+    <div class="faq">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Зайка, ты знаешь, как сильно я тебя люблю? 💖</button>
+        <div class="faq-a"><p>Сильнее, чем можно уместить в слова. Каждый день — всё больше.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Что мне нравится в тебе больше всего? 🌸</button>
+        <div class="faq-a"><p>Твоя улыбка, твой смех и то, как ты делаешь мир вокруг добрее, просто существуя.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Кем ты для меня стала? ✨</button>
+        <div class="faq-a"><p>Самым близким человеком. Моим котёнком и моим домом.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Что я хочу пожелать тебе в 18? 🎁</button>
+        <div class="faq-a"><p>Чтобы все твои мечты сбывались, чтобы ты всегда чувствовала себя любимой. И я постараюсь быть первым, кто тебя ценит.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Три слова о тебе? 💕</button>
+        <div class="faq-a"><p>Нежность. Свет. Моё всё.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">А что будет дальше? 🎉</button>
+        <div class="faq-a"><p>Всё самое лучшее, котёнок. Обещаю.</p></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    function toggleFaq(btn) {
+      const answer = btn.nextElementSibling;
+      const isOpen = answer.style.maxHeight && answer.style.maxHeight !== '0px';
+      document.querySelectorAll('.faq-a').forEach(a => { a.style.maxHeight = '0px'; a.style.opacity = '0'; });
+      document.querySelectorAll('.faq-q').forEach(b => b.classList.remove('active'));
+      if (!isOpen) {
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+        answer.style.opacity = '1';
+        btn.classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>
